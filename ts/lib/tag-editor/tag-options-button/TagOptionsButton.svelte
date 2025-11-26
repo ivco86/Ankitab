@@ -11,11 +11,14 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     export let keyCombination: string;
 </script>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- mousedown|preventDefault keeps focus in tag input when clicking buttons -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
     class="tag-options-button gap"
     bind:offsetHeight={badgeHeight}
     on:mousedown|preventDefault
+    role="group"
+    aria-label="Tag options"
 >
     {#key tagsSelected}
         {#if tagsSelected}

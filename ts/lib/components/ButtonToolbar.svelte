@@ -40,10 +40,16 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         flex-wrap: var(--buttons-wrap);
         padding-left: 0.15rem;
 
-        :global(.button-group) {
-            /* TODO replace with gap once available (blocked by Qt5 / Chromium 77) */
-            margin-right: 0.3rem;
-            margin-bottom: 0.15rem;
+        // Use gap for modern browsers (Qt6+), fallback to margins for Qt5
+        @supports (gap: 0.3rem) {
+            gap: 0.15rem 0.3rem;
+        }
+
+        @supports not (gap: 0.3rem) {
+            :global(.button-group) {
+                margin-right: 0.3rem;
+                margin-bottom: 0.15rem;
+            }
         }
     }
 </style>

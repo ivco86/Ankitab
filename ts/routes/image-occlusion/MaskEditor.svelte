@@ -85,8 +85,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
 <Toolbar {canvas} {iconSize} activeTool={startingTool} />
 <div class="editor-main" bind:clientWidth={innerWidth}>
     <div class="editor-container" use:init>
-        <!-- svelte-ignore a11y-missing-attribute -->
-        <img id="image" />
+        <img id="image" alt="Content for occlusion editing" />
         <canvas id="canvas"></canvas>
     </div>
 </div>

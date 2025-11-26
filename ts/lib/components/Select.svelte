@@ -71,6 +71,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     export let element: HTMLElement | undefined = undefined;
 
     export let tooltip: string | undefined = undefined;
+    export let ariaLabel: string | undefined = undefined;
 
     const rtl: boolean = window.getComputedStyle(document.body).direction == "rtl";
     let hover = false;
@@ -127,9 +128,9 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         } else if (arrowDown) {
             selectFocus(selected + 1);
         } else if (event.code === "Escape") {
-            // TODO This doesn't work as the window typically catches the Escape as well
-            // and closes the window
-            // - qt/aqt/browser/browser.py:377
+            // Prevent Qt window from catching Escape and closing the browser
+            event.stopPropagation();
+            event.preventDefault();
             showFloating = false;
         } else if (event.code === "Home") {
             selectFocus(0);
@@ -194,7 +195,6 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
     on:close={() => (showFloating = false)}
     let:asReference
 >
-    <!-- TODO implement aria-label with semantic label -->
     <div
         {id}
         class="{className} select-container"
@@ -204,6 +204,7 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         title={tooltip}
         tabindex="0"
         role="combobox"
+        aria-label={ariaLabel ?? tooltip}
         aria-controls={ids.popover}
         aria-expanded={showFloating}
         aria-activedescendant={ids.focused}

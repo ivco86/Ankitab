@@ -147,7 +147,6 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
         </span>
     {/if}
     {#if isDesktop()}
-        <!-- svelte-ignore a11y-click-events-have-key-events -->
         <div
             class="spinner decrement"
             class:active={value > min}
@@ -158,6 +157,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
                 input.focus();
                 if (value > min) {
                     change(-step);
+                }
+            }}
+            on:keydown={(e) => {
+                if (e.code === "Enter" || e.code === "Space") {
+                    e.preventDefault();
+                    input.focus();
+                    if (value > min) {
+                        change(-step);
+                    }
                 }
             }}
             on:mousedown={() =>
@@ -175,7 +183,6 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
                 <Icon icon={chevronDown} />
             </IconConstrain>
         </div>
-        <!-- svelte-ignore a11y-click-events-have-key-events -->
         <div
             class="spinner increment"
             class:active={value < max}
@@ -186,6 +193,15 @@ License: GNU AGPL, version 3 or later; http://www.gnu.org/licenses/agpl.html
                 input.focus();
                 if (value < max) {
                     change(step);
+                }
+            }}
+            on:keydown={(e) => {
+                if (e.code === "Enter" || e.code === "Space") {
+                    e.preventDefault();
+                    input.focus();
+                    if (value < max) {
+                        change(step);
+                    }
                 }
             }}
             on:mousedown={() =>
